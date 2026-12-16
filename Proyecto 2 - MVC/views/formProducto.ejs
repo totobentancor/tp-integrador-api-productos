@@ -1,0 +1,80 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4" style="max-width: 600px;">
+  <h1 class="mb-3"><%= title %></h1>
+
+  <div id="mensaje"></div>
+
+  <form id="formProducto">
+
+    <div class="mb-3">
+      <label class="form-label" for="codigo">Código</label>
+      <input type="number" id="codigo" class="form-control" min="1" step="1" required
+             <%= un_producto ? 'readonly' : '' %>
+             value="<%= un_producto ? un_producto.codigo : '' %>">
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="marca">Marca</label>
+        <input type="text" id="marca" class="form-control" required
+               value="<%= un_producto ? un_producto.marca : '' %>">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="modelo">Modelo</label>
+        <input type="text" id="modelo" class="form-control" required
+               value="<%= un_producto ? un_producto.modelo : '' %>">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="categoria">Categoría</label>
+      <input type="text" id="categoria" class="form-control" required
+             value="<%= un_producto ? un_producto.categoria : '' %>">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="descripcion">Descripción</label>
+      <textarea id="descripcion" class="form-control" rows="3" required><%= un_producto ? un_producto.descripcion : '' %></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="precio">Precio</label>
+      <input type="number" id="precio" class="form-control" min="1" required
+             value="<%= un_producto ? un_producto.precio : '' %>">
+    </div>
+
+        <div class="mb-3">
+      <label class="form-label" for="foto">Foto</label>
+      <input type="file" id="foto" class="form-control" accept="image/*"
+             <%= un_producto ? '' : 'required' %>
+             onchange="mostrarFoto(this)">
+
+      <img id="previewFoto" class="img-thumbnail mt-2" alt="Previsualización"
+           style="max-width: 200px;"
+           src="<%= un_producto ? un_producto.path : '' %>"
+           <%= un_producto ? '' : 'hidden' %>>
+
+      <% if (un_producto) { %>
+        <small class="text-muted d-block">Si no elegís una foto nueva, se mantiene la actual.</small>
+        <input type="hidden" id="path" value="<%= un_producto.path %>">
+      <% } %>
+    </div>
+
+    <script>
+      function mostrarFoto(input) {
+        const archivo = input.files[0];
+        if (archivo) {
+          const imagen = document.getElementById('previewFoto');
+          imagen.src = URL.createObjectURL(archivo);
+          imagen.hidden = false;
+        }
+      }
+    </script>
+
+    <button type="submit" class="btn btn-dark">Guardar</button>
+    <a href="/productos_fotos" class="btn btn-outline-secondary">Cancelar</a>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

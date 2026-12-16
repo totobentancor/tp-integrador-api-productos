@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'Error' }) %>
+
+<div class="container mt-4">
+  <div class="alert alert-danger">
+    <h4><%= message %></h4>
+    <% if (error && error.status) { %>
+      <p>Código: <%= error.status %></p>
+    <% } %>
+    <% if (error && error.stack) { %>
+      <pre><%= error.stack %></pre>
+    <% } %>
+  </div>
+  <a href="/" class="btn btn-dark">Volver al inicio</a>
+</div>
+
+<%- include('partials/footer') %>

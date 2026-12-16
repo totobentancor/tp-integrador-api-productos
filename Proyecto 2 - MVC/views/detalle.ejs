@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4" style="max-width: 800px;">
+  <div class="card">
+    <div class="row g-0">
+      <div class="col-md-5">
+        <img src="<%= producto.path %>" class="img-fluid rounded-start" alt="<%= producto.modelo %>">
+      </div>
+      <div class="col-md-7">
+        <div class="card-body">
+          <h3 class="card-title"><%= producto.marca %> <%= producto.modelo %></h3>
+          <p class="text-muted">Código: <%= producto.codigo %></p>
+          <p><strong>Categoría:</strong> <%= producto.categoria %></p>
+          <p><strong>Descripción:</strong> <%= producto.descripcion %></p>
+          <p class="fs-4"><strong>$<%= producto.precio %></strong></p>
+
+          <a href="/productos_fotos/<%= producto.codigo %>" class="btn btn-warning">Editar</a>
+          <a href="/productos_fotos" class="btn btn-outline-secondary">Volver al listado</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>ss

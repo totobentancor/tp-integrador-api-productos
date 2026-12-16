@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Productos</h1>
+    <a href="/productos_fotos/nuevo" class="btn btn-dark">Nuevo producto</a>
+  </div>
+
+  <input type="text" id="buscador" class="form-control mb-3"
+         placeholder="Buscar por marca, modelo o categoría...">
+
+  <div id="mensaje"></div>
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Foto</th>
+        <th>Código</th>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Categoría</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="cuerpoTabla">
+      <% productos.forEach(p => { %>
+        <tr>
+          <td><img src="<%= p.path %>" alt="<%= p.modelo %>" width="60"></td>
+          <td><%= p.codigo %></td>
+          <td><%= p.marca %></td>
+          <td><%= p.modelo %></td>
+          <td><%= p.categoria %></td>
+          <td>$<%= p.precio %></td>
+          <td>
+            <a href="/productos_fotos/detalle/<%= p.codigo %>" class="btn btn-sm btn-info">Ver</a>
+            <a href="/productos_fotos/<%= p.codigo %>" class="btn btn-sm btn-warning">Editar</a>
+            <button class="btn btn-sm btn-danger btn-eliminar"
+                    data-codigo="<%= p.codigo %>" data-path="<%= p.path %>">Eliminar</button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div id="sinResultados" class="alert alert-info" <%= productos.length > 0 ? 'hidden' : '' %>>
+    No hay productos para mostrar.
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<% const esEdicion = !!(un_usuario && un_usuario._id); %>
+
+<div class="container mt-4" style="max-width: 600px;">
+  <h1 class="mb-3"><%= title %></h1>
+
+  <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="<%= esEdicion ? '/users/' + un_usuario._id : '/users' %>">
+
+    <div class="mb-3">
+      <label class="form-label" for="nombre">Nombre y apellido</label>
+      <input type="text" id="nombre" name="nombre" class="form-control" required
+             value="<%= un_usuario ? un_usuario.nombre : '' %>">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="email">Email</label>
+      <input type="email" id="email" name="email" class="form-control" required
+             value="<%= un_usuario ? un_usuario.email : '' %>">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="password">Contraseña</label>
+      <input type="password" id="password" name="password" class="form-control"
+             <%= esEdicion ? '' : 'required' %>>
+      <% if (esEdicion) { %>
+        <small class="text-muted">Si la dejás vacía, se mantiene la actual.</small>
+      <% } %>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="perfil">Perfil</label>
+      <select id="perfil" name="perfil" class="form-select" required>
+        <option value="operador" <%= un_usuario && un_usuario.perfil === 'operador' ? 'selected' : '' %>>Operador</option>
+        <option value="administrador" <%= un_usuario && un_usuario.perfil === 'administrador' ? 'selected' : '' %>>Administrador</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-dark">Guardar</button>
+    <a href="/users" class="btn btn-outline-secondary">Cancelar</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Usuarios</h1>
+    <a href="/users/nuevo" class="btn btn-dark">Nuevo usuario</a>
+  </div>
+
+  <% if (mensaje) { %>
+    <div class="alert alert-<%= tipo === 'exito' ? 'success' : 'danger' %>"><%= mensaje %></div>
+  <% } %>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Perfil</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% usuarios.forEach(u => { %>
+          <tr>
+            <td><%= u.nombre %></td>
+            <td><%= u.email %></td>
+            <td><%= u.perfil %></td>
+            <td>
+              <span class="badge <%= u.activo ? 'text-bg-success' : 'text-bg-secondary' %>">
+                <%= u.activo ? 'Habilitado' : 'Deshabilitado' %>
+              </span>
+            </td>
+            <td>
+              <a href="/users/<%= u._id %>" class="btn btn-sm btn-warning">Editar</a>
+              <form method="POST" action="/users/<%= u._id %>/estado" class="d-inline">
+                <button type="submit" class="btn btn-sm <%= u.activo ? 'btn-danger' : 'btn-success' %>">
+                  <%= u.activo ? 'Deshabilitar' : 'Habilitar' %>
+                </button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
